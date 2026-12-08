@@ -1,0 +1,14 @@
+{
+  "place": "none",
+  "title": "Tell",
+  "overlay": { "kind": "popup", "at": "top", "offset": 60, "width": 480, "height": 0.6 },
+  "palette": [
+    {
+      "title": "Tell an agent",
+      "command": "mod.open",
+      "args": { "name": "tell" },
+      "group": "Tell",
+      "words": "herdr agent message send tell"
+    }
+  ]
+}
