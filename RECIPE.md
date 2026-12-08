@@ -1,9 +1,10 @@
 # Herdr Tell
 
 A fuzzy popup over your Herdr window: pick a running agent and insert a
-ready-to-send routing instruction into your prompt. Your agent hands the request
-over with `hc send`, waits for the answer, and brings it back — no terminal
-hopping, no copy-pasting agent IDs.
+ready-to-send routing instruction into your prompt. A small building block for
+multi-agent orchestration and inter-agent communication: your agent hands the
+request over with `hc send`, waits for the answer, and brings it back — no
+terminal hopping, no copy-pasting agent IDs.
 
 ![Herdr Tell](preview.png)
 
