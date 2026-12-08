@@ -1,12 +1,13 @@
 # herdr-tell
 
-A Herdr app mod: a picker that inserts a ready-to-send routing instruction into
-the terminal you were in, so your agent can hand a request to another Herdr
-agent over `hc`.
+A fuzzy popup over your Herdr window: pick a running agent and insert a
+ready-to-send routing instruction into your prompt. Your agent hands the request
+over with `hc send`, waits for the answer, and brings it back — no terminal
+hopping, no copy-pasting agent IDs.
 
 [![GitHub stars](https://img.shields.io/github/stars/R3iP-7c1/herdr-tell?style=social)](https://github.com/R3iP-7c1/herdr-tell)
 
-![Tell](mods/tell/preview.png)
+![herdr-tell](preview.png)
 
 ## What it does
 
@@ -18,6 +19,20 @@ agent over `hc`.
 - On Enter, writes a routing instruction to the clipboard, closes the popup,
   focuses the terminal that had the keyboard before it, and pastes.
 - The paste does not submit: you append your request and press Enter yourself.
+
+## How it works
+
+1. `Ctrl+P` → `tell`, or `ctrl-shift-y`: a fuzzy popup lists the live Herdr
+   agents, with the same `space · title` order as the Agents panel.
+2. Enter inserts a routing instruction into the prompt that had keyboard focus.
+   The text is not submitted.
+3. You add your request and press Enter. Your agent sends it with
+   `hc send <target> '<your request>'`.
+4. The target replies with `hc send <you> '<answer>'`, or writes a file and
+   sends its path for long answers. Nothing is scraped from its screen.
+
+The preview shows both states: left, the picker over the agents panel; right,
+the instruction inserted in the prompt, ready to send.
 
 The inserted text:
 

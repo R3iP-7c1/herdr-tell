@@ -1,10 +1,11 @@
-# herdr-tell
+# Herdr Tell
 
-A Herdr app mod: a picker that inserts a ready-to-send routing instruction into
-the terminal you were in, so your agent can hand a request to another Herdr
-agent over `hc`.
+A fuzzy popup over your Herdr window: pick a running agent and insert a
+ready-to-send routing instruction into your prompt. Your agent hands the request
+over with `hc send`, waits for the answer, and brings it back — no terminal
+hopping, no copy-pasting agent IDs.
 
-![herdr-tell](preview.png)
+![Herdr Tell](preview.png)
 
 ## What you see
 
@@ -16,6 +17,9 @@ Each row has the shape `space · title` with the address at the right, matching
 the Agents panel. The selected row uses the theme selection color; hover uses
 the raised color. The footer reads `fuzzy · ↑/↓ · Enter inserts · Esc closes`
 on the left and `★ Star` on the right, or `No agent matches`.
+
+`preview.png` shows two states: the picker over the agents panel, and the
+instruction inserted in the prompt, ready to send.
 
 ## How it behaves
 

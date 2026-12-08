@@ -1,6 +1,6 @@
 {
   "place": "none",
-  "title": "Tell",
+  "title": "Herdr Tell",
   "overlay": { "kind": "popup", "at": "top", "offset": 60, "width": 480, "height": 0.6 },
   "palette": [
     {
