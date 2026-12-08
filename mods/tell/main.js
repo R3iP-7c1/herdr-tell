@@ -4,6 +4,8 @@ import { View, div } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input } from "gpui-base";
 import { agents, terminals, focused, run, closeOverlay, props, theme, checking } from "herdr";
 
+const REPO = "https://github.com/R3iP-7c1/herdr-tell";
+
 // Lowercase and strip diacritics so "acme" also matches "acmé".
 function norm(value) {
   const text = String(value ?? "").toLowerCase();
@@ -230,10 +232,27 @@ export default class Tell extends View {
           ),
       )
       .child(
-        div()
-          .text_size(11)
-          .text_color(t.dim)
-          .child(rows.length ? "fuzzy · ↑/↓ · Enter inserts · Esc closes" : "No agent matches"),
+        h_flex()
+          .items_center()
+          .gap(8)
+          .child(
+            div()
+              .flex_1()
+              .text_size(11)
+              .text_color(t.dim)
+              .child(rows.length ? "fuzzy · ↑/↓ · Enter inserts · Esc closes" : "No agent matches"),
+          )
+          .child(
+            div()
+              .id("tell-star")
+              .flex_none()
+              .text_size(11)
+              .text_color(t.dim)
+              .cursor_pointer()
+              .hover((s) => s.text_color(t.foreground))
+              .on_click((_e, cx) => cx.open_url(REPO))
+              .child("★ Star"),
+          ),
       );
   }
 }

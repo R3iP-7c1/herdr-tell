@@ -4,6 +4,8 @@ A Herdr app mod: a picker that inserts a ready-to-send routing instruction into
 the terminal you were in, so your agent can hand a request to another Herdr
 agent over `hc`.
 
+[![GitHub stars](https://img.shields.io/github/stars/R3iP-7c1/herdr-tell?style=social)](https://github.com/R3iP-7c1/herdr-tell)
+
 ![Tell](mods/tell/preview.png)
 
 ## What it does
@@ -115,3 +117,6 @@ install.sh           copy, check, print the keybinding
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+If this mod saves you a context switch, a star helps other Herdr users find
+it: [★ Star herdr-tell](https://github.com/R3iP-7c1/herdr-tell).

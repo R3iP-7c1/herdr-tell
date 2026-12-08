@@ -14,8 +14,8 @@ one-line footer.
 
 Each row has the shape `space · title` with the address at the right, matching
 the Agents panel. The selected row uses the theme selection color; hover uses
-the raised color. The footer reads `fuzzy · ↑/↓ · Enter inserts · Esc closes`,
-or `No agent matches`.
+the raised color. The footer reads `fuzzy · ↑/↓ · Enter inserts · Esc closes`
+on the left and `★ Star` on the right, or `No agent matches`.
 
 ## How it behaves
 
@@ -30,6 +30,7 @@ or `No agent matches`.
   `terminal.paste`. The text is not submitted.
 - The terminal that had focus before the popup is excluded from the list, so an
   agent cannot be told to message itself.
+- The footer's `★ Star` opens the repository in the browser.
 - The popup is available from the palette entry `Tell an agent` and from the
   expected key `ctrl-shift-y`.
 
@@ -38,7 +39,8 @@ or `No agent matches`.
 - `mods/tell/main.js`: a `View` from `gpui-kit`, `InputState` and `Input` from
   `gpui-base`. Live data comes from `agents()`, `terminals()` and `focused()`.
   Actions use `cx.write_to_clipboard`, `closeOverlay`, `run("pane.focus")` and
-  `run("terminal.paste")`.
+  `run("terminal.paste")`. The footer's `★ Star` link calls `cx.open_url` to
+  the repository.
 - `mods/tell/mod.json`: `place: none`, a top popup overlay, and a palette entry
   that runs `mod.open {name: "tell"}`.
 - `keys.json`: the `ctrl-shift-y` binding, to merge into the user's file.
